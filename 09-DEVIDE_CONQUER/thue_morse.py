@@ -1,4 +1,3 @@
-
 # 핵심 아이디어:
 # 1. 0과 1을 반전시킨 문자열을 기존 문자열 뒤에 추가
 # 2. 리스트 방식은 문자열을 직접 생성하여 값을 찾음
@@ -10,7 +9,7 @@
 # 분할정복 재귀 방식: O(log n)
 
 
-# 1. 리스트 방식
+# 리스트 방식
 def ThueMorse_list(idx):
 
     morse = [0, 1]
@@ -24,7 +23,7 @@ def ThueMorse_list(idx):
     return morse[idx]
 
 
-# 2. 분할정복 재귀 방식
+# 분할정복 재귀 방식
 def ThueMorse(idx):
 
     if idx == 0:
