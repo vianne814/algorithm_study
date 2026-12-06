@@ -1,4 +1,3 @@
-
 # 핵심 아이디어:
 # 1. 완전 이진 트리를 리스트로 표현
 # 2. 인덱스를 이용하여 부모와 자식 노드의 위치 계산
@@ -47,7 +46,7 @@ class MinHeap:
     # 최솟값 삭제
     def delete(self):
 
-        # 빈 히프이면 None 반환
+        # 비어있으면 None 반환
         if not self.heap:
             return None
 
@@ -90,7 +89,7 @@ class MinHeap:
         return min_value
 
 
-# 1. 부모 및 자식 노드의 인덱스 확인
+# 부모 및 자식 노드의 인덱스 확인
 h = MinHeap()
 h.heap = [2, 7, 52, 13, 8, 67, 161, 17, 43, 88, 37]
 
@@ -104,7 +103,7 @@ print("왼쪽 자식 인덱스:", h.left_child(k))
 print("오른쪽 자식 인덱스:", h.right_child(k))
 
 
-# 2. Min Heap에 데이터 삽입
+# Min Heap에 데이터 삽입
 h = MinHeap()
 h.heap = [2, 8, 52, 13, 37, 67, 161, 17, 43, 88]
 
@@ -116,7 +115,7 @@ h.insert(7)
 print("삽입 후:", h.heap)
 
 
-# 3. Min Heap에서 최솟값 삭제
+# Min Heap에서 최솟값 삭제
 h = MinHeap()
 h.heap = [2, 7, 52, 13, 8, 67, 161, 17, 43, 88, 37]
 
