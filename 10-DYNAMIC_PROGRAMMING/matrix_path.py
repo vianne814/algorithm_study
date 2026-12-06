@@ -1,5 +1,5 @@
 # 핵심 아이디어:
-# 1. 행렬의 좌상단에서 우하단까지 이동
+# 1. 행렬의 왼쪽 위부터 오른쪽 아래까지 이동
 # 2. 오른쪽과 아래쪽으로만 이동 가능
 # 3. 위쪽과 왼쪽 경로의 비용 중 작은 값을 선택
 # 4. DP 방식은 이전에 계산한 최소 비용을 테이블에 저장
@@ -9,7 +9,7 @@
 # DP 방식: O(n^2)
 
 
-# 1. 재귀 방식
+# 재귀 방식
 def matrixPath_recursive(m, i, j):
 
     # 시작 위치인 경우
@@ -30,7 +30,7 @@ def matrixPath_recursive(m, i, j):
                    matrixPath_recursive(m, i, j-1)) + m[i-1][j-1]
 
 
-# 2. Dynamic Programming 방식
+# DP 방식
 def matrixPath(m):
     n = len(m)
 
@@ -55,20 +55,18 @@ def matrixPath(m):
     return c[n][n]
 
 
-# 1. 4x4 행렬
+# 2x2 행렬
 ex1 = [
-    [6, 7, 12, 5],
-    [5, 3, 11, 18],
-    [7, 17, 3, 3],
-    [8, 10, 14, 9]
+    [3, 8],
+    [2, 4]
 ]
 
 print("ex1)")
-print("재귀 방식:", matrixPath_recursive(ex1, 4, 4))
+print("재귀 방식:", matrixPath_recursive(ex1, 2, 2))
 print("DP 방식:", matrixPath(ex1))
 
 
-# 2. 3x3 행렬
+# 3x3 행렬
 ex2 = [
     [1, 3, 5],
     [2, 1, 4],
@@ -80,12 +78,14 @@ print("재귀 방식:", matrixPath_recursive(ex2, 3, 3))
 print("DP 방식:", matrixPath(ex2))
 
 
-# 3. 2x2 행렬
+# 4x4 행렬
 ex3 = [
-    [3, 8],
-    [2, 4]
+    [6, 7, 12, 5],
+    [5, 3, 11, 18],
+    [7, 17, 3, 3],
+    [8, 10, 14, 9]
 ]
 
 print("ex3)")
-print("재귀 방식:", matrixPath_recursive(ex3, 2, 2))
+print("재귀 방식:", matrixPath_recursive(ex3, 4, 4))
 print("DP 방식:", matrixPath(ex3))
