@@ -10,7 +10,7 @@
 # 문자열 역추적: O(m+n)
 
 
-# 1. 재귀 방식
+# 재귀 방식
 def LCS_recursive(X, Y, m, n):
 
     if m == 0 or n == 0:
@@ -25,7 +25,7 @@ def LCS_recursive(X, Y, m, n):
                    LCS_recursive(X, Y, m, n-1))
 
 
-# 2. Dynamic Programming 방식
+# DP 방식
 def LCS(X, Y):
 
     # 두 문자열의 길이
@@ -48,14 +48,14 @@ def LCS(X, Y):
             else:
                 dp[i][j] = max(dp[i-1][j], dp[i][j-1])
 
-    # 3. 실제 LCS 문자열 추출
+    # 실제 LCS 문자열
     index = dp[m][n]
 
-    # LCS 문자를 저장할 리스트 생성
+    # LCS 문자를 저장할 리스트
     lcs = [""] * (index+1)
     lcs[index] = ""
 
-    # DP 테이블의 우하단에서 시작
+    # DP 테이블의 오른쪽 끝부터 시작
     i = m
     j = n
 
@@ -80,7 +80,7 @@ def LCS(X, Y):
     return dp[m][n], ''.join(lcs)
 
 
-# 1. 영어 문자열 비교
+# 영어 문자열 비교
 X = "ABCDEF"
 Y = "ACE"
 
@@ -93,7 +93,7 @@ print("DP 방식:", length)
 print("LCS 문자열:", string)
 
 
-# 2. 순서가 다른 문자열 비교
+# 순서가 다른 문자열 비교
 X = "AGGTAB"
 Y = "GXTXAYB"
 
@@ -106,7 +106,7 @@ print("DP 방식:", length)
 print("LCS 문자열:", string)
 
 
-# 3. 공통 문자가 없는 경우
+# 공통 문자가 없는 경우
 X = "ABC"
 Y = "XYZ"
 
