@@ -1,4 +1,3 @@
-
 # 핵심 아이디어:
 # 1. 각 노드는 Red 또는 Black의 색상을 가짐
 # 2. 루트 노드는 항상 Black
@@ -9,8 +8,6 @@
 
 # 시간복잡도:
 # 삽입: O(log n)
-# 좌회전, 우회전: O(1)
-# 삽입 후 균형 조정: O(log n)
 # 중위 순회: O(n)
 
 
@@ -29,7 +26,6 @@ class RBTree:
         self.NIL = Node('NIL', 'B')
 
 
-    # Get Sibling
     def get_sibling(self, node):
 
         # 부모가 없는 경우
@@ -44,7 +40,6 @@ class RBTree:
             return node.parent.left
 
 
-    # Right Rotation
     def rotate_right(self, tree):
 
         leftchild = tree.left
@@ -71,7 +66,6 @@ class RBTree:
         tree.parent = leftchild
 
 
-    # Left Rotation
     def rotate_left(self, tree):
 
         rightchild = tree.right
@@ -98,7 +92,7 @@ class RBTree:
         tree.parent = rightchild
 
 
-    # INSERT
+    # 삽입
     def insert(self, value):
 
         # 새로운 노드를 Red로 생성
@@ -140,7 +134,7 @@ class RBTree:
 
         return tree
 
-    # Fix Tree
+    # 재조정
     def fix_tree(self, node):
 
         # 부모 노드가 Red인 경우 균형 조정
@@ -208,7 +202,7 @@ class RBTree:
 
 if __name__ == "__main__":
 
-    # ex1. 오름차순 데이터 삽입
+    # 오름차순 데이터 삽입
     tree1 = RBTree()
     data1 = [10, 20, 30, 40, 50]
 
@@ -222,7 +216,7 @@ if __name__ == "__main__":
     tree1.inorder()
 
 
-    # ex2. 내림차순 데이터 삽입
+    # 내림차순 데이터 삽입
     tree2 = RBTree()
     data2 = [50, 40, 30, 20, 10]
 
@@ -236,7 +230,7 @@ if __name__ == "__main__":
     tree2.inorder()
 
 
-    # ex3. 임의의 데이터 삽입
+    # 임의의 데이터 삽입
     tree3 = RBTree()
     data3 = [40, 20, 30, 60, 50, 70, 10]
 
