@@ -1,4 +1,3 @@
-
 # 핵심 아이디어:
 # 1. 기본 반복문은 지수만큼 곱셈을 반복
 # 2. 분할정복은 지수를 절반으로 나누어 계산
@@ -10,7 +9,7 @@
 # 분할정복 반복문: O(log n)
 
 
-# 1. 기본 반복문 방식
+# 기본 반복문 방식
 def Power(base, exp):
     result = 1
 
@@ -20,7 +19,7 @@ def Power(base, exp):
     return result
 
 
-# 2. 분할정복 재귀 방식
+# 분할정복 재귀 방식
 def Power_recursive(base, exp):
     if exp == 1:
         return base
@@ -36,7 +35,7 @@ def Power_recursive(base, exp):
         return base2 * base2 * base
 
 
-# 3. 분할정복 반복문 방식
+# 분할정복 반복문 방식
 def Power_iterative(base, exp):
     result = 1
 
