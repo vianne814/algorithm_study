@@ -1,4 +1,3 @@
-
 # 핵심 아이디어:
 # 1. 현재 노드보다 작은 값은 왼쪽, 큰 값은 오른쪽에 저장
 # 2. 검색할 값을 현재 노드의 key와 비교하며 탐색
@@ -23,11 +22,8 @@ class TreeNode:
 class BST:
     def __init__(self):
         self.root = None
-
-
-    # --------------------------------
+        
     # SEARCH
-    # --------------------------------
     def search(self, key):
         return self._search_recursive(self.root, key)
 
@@ -47,9 +43,7 @@ class BST:
             return self._search_recursive(node.right, key)
 
 
-    # --------------------------------
     # INSERT
-    # --------------------------------
     def insert(self, key):
         self.root = self._insert_recursive(self.root, key)
 
@@ -70,9 +64,7 @@ class BST:
         return node
 
 
-    # --------------------------------
     # DELETE
-    # --------------------------------
     def delete(self, key):
         self.root = self._delete_recursive(self.root, key)
 
@@ -116,9 +108,7 @@ class BST:
         return node
 
 
-    # --------------------------------
     # Minimum node
-    # --------------------------------
     def _find_min(self, node):
 
         while node.left is not None:
@@ -127,9 +117,7 @@ class BST:
         return node
 
 
-    # --------------------------------
     # Inorder Traversal
-    # --------------------------------
     def inorder(self):
         self._inorder_recursive(self.root)
         print()
@@ -148,7 +136,7 @@ if __name__ == "__main__":
 
     tree = BST()
 
-    # ex1. 삽입 및 중위 순회
+    # 삽입 및 중위 순회
     data = [45, 25, 65, 15, 35, 55, 75]
 
     for key in data:
@@ -160,7 +148,7 @@ if __name__ == "__main__":
     tree.inorder()
 
 
-    # ex2. 검색 연산
+    # 검색 연산
     print("\nex2) 검색 연산")
 
     for key in [35, 65, 90]:
@@ -170,7 +158,7 @@ if __name__ == "__main__":
             print(key, ": 검색 실패")
 
 
-    # ex3. 삭제 연산
+    # 삭제 연산
     print("\nex3) 삭제 연산")
 
     tree.delete(15)
