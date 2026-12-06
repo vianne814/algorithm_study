@@ -1,4 +1,3 @@
-
 # 핵심 아이디어: 왼쪽 결합 방식 (우선순위가 같으면 왼쪽부터 계산)
 # 1. 중위 표기식을 토큰 단위로 분리
 # 2. 피연산자는 출력 리스트에 바로 추가
@@ -9,7 +8,7 @@
 
 class Infix2Postfix:
 
-    # 수식을 토큰 단위로 분리
+    # 수식을 토큰 단위로 분리 
     def tokenization(self, expression):
         tokens = []
         number = ''
@@ -17,7 +16,7 @@ class Infix2Postfix:
         for ch in expression:
 
             # 숫자 또는 소수점이면 하나의 숫자로 연결
-            if ch.isdigit() or ch == '.':
+            if ch.isdigit() or ch == '.': # isdigit(): 문자열이 숫자로만 이루어져 있으면 True
                 number += ch
             else:
                 # 저장된 숫자를 토큰 리스트에 추가
@@ -39,7 +38,7 @@ class Infix2Postfix:
     def is_operand(self, token):
         return token.replace('.', '', 1).isdigit()
 
-    # 연산자의 우선순위 설정
+    # 연산자의 우선순위 
     def precedence(self, op):
         if op in ('+', '-'):
             return 1
@@ -91,7 +90,7 @@ class Infix2Postfix:
 postfix = Infix2Postfix()
 
 
-# 1. 괄호가 있는 수식
+# 괄호가 있는 수식
 ex1 = "(117.32 + 83) * 49"
 
 print("ex1)")
@@ -99,7 +98,7 @@ print("중위 표기식:", ex1)
 print("후위 표기식:", postfix.infix_to_postfix(ex1))
 
 
-# 2. 연산자의 우선순위 
+# 연산자의 우선순위 
 ex2 = "117.32 + 83 * 49"
 
 print("ex2)")
@@ -107,7 +106,7 @@ print("중위 표기식:", ex2)
 print("후위 표기식:", postfix.infix_to_postfix(ex2))
 
 
-# 3. 거듭제곱의 결합 
+# 거듭제곱의 결합 
 ex3 = "2 ^ 3 ^ 2"
 
 print("ex3)")
