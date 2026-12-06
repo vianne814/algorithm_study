@@ -1,5 +1,3 @@
-
-# Title: Stack - infix_to_postfix 
 # 핵심 아이디어:
 # 1. 스택의 LIFO(후입선출) 구조
 # 2. 숫자를 만나면 스택에 삽입
