@@ -1,8 +1,7 @@
-
 # 핵심 아이디어:
 # 1. 배낭의 최대 무게를 초과하지 않도록 물건을 선택
 # 2. 물건을 포함하는 경우와 포함하지 않는 경우의 이익을 비교
-# 3. 최대 이익을 DP 테이블 B에 저장
+# 3. 최대 이익을 DP 테이블에 저장
 # 4. DP 테이블을 역추적하여 실제 선택된 물건을 확인
 
 # 시간복잡도:
@@ -68,7 +67,7 @@ def knapsack(weights, benefits, W):
     return B[n][W], selected, total_weight
 
 
-# 1. 물건 4개, 최대 무게 5
+# 물건 4개, 최대 무게 5
 weights = [2, 3, 4, 5]
 benefits = [3, 4, 5, 6]
 W = 5
@@ -81,7 +80,7 @@ print("선택된 물건:", selected)
 print("총무게:", total_weight)
 
 
-# 2. 물건 4개, 최대 무게 10
+# 물건 4개, 최대 무게 10
 weights = [3, 5, 3, 4]
 benefits = [15, 20, 9, 14]
 W = 10
@@ -94,7 +93,7 @@ print("선택된 물건:", selected)
 print("총무게:", total_weight)
 
 
-# 3. 물건 3개, 최대 무게 7
+# 물건 3개, 최대 무게 7
 weights = [2, 4, 5]
 benefits = [10, 20, 25]
 W = 7
