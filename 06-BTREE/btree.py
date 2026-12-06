@@ -1,12 +1,11 @@
-
 # 핵심 아이디어:
 # 1. 하나의 노드에 여러 개의 key를 저장
-# 2. 루트를 제외한 각 노드는 2~5개의 key를 가짐
+# 2. 루트를 제외한 각 노드는 (K/2)-1 ~ K-1개 key를 가짐
 # 3. 모든 리프 노드는 동일한 깊이를 유지
 # 4. 삽입은 리프 노드에서 수행
 # 5. 오버플로우 발생 시 재분배 또는 분할
 # 6. 언더플로우 발생 시 재분배 또는 병합
-#
+
 # 시간복잡도 (K=5 기준):
 # 검색: O(log n)
 # 삽입: O(log n)
@@ -26,7 +25,7 @@ class BTree:
         self.K = 5
         self.min_keys = self.K // 2
 
-    # Search
+    # 검색
     def BTreeSearch(self, x):
         node = self.root
 
@@ -50,7 +49,7 @@ class BTree:
 
         return None
 
-    # Insert
+    # 삽입
     def BTreeInsert(self, x):
         # 중복 key는 삽입하지 않음
         if self.BTreeSearch(x) is not None:
@@ -148,7 +147,7 @@ class BTree:
             if len(p.keys) > self.K:
                 self.clearOverflow(p)
 
-    # Delete
+    # 삭제
     def BTreeDelete(self, x):
         v = self.BTreeSearch(x)
 
@@ -246,9 +245,8 @@ class BTree:
         if len(p.keys) < self.min_keys:
             self.clearUnderflow(p)
 
-    # Print Tree
+    # 출력
     def print_tree(self, node, depth=0):
-        # 깊이에 따라 들여쓰기하여 트리 구조 출력
         print("    " * depth + str(node.keys))
 
         for child in node.children:
@@ -258,7 +256,7 @@ class BTree:
 if __name__ == "__main__":
     tree = BTree()
 
-    # ex1. 삽입 연산
+    # 삽입 연산
     data = [10, 20, 30, 40, 50, 60, 70,
             80, 90, 100, 110, 120, 130, 140]
 
@@ -269,7 +267,7 @@ if __name__ == "__main__":
     print("삽입 데이터:", data)
     tree.print_tree(tree.root)
 
-    # ex2. 검색 연산
+    # 검색 연산
     print("\nex2) B-Tree 검색")
 
     for x in [30, 90, 150]:
@@ -278,7 +276,7 @@ if __name__ == "__main__":
         else:
             print(x, ": 검색 실패")
 
-    # ex3. 삭제 연산
+    # 삭제 연산
     print("\nex3) B-Tree 삭제")
 
     for x in [10, 20, 30, 40, 50, 60]:
