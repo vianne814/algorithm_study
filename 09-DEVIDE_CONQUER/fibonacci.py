@@ -1,4 +1,3 @@
-
 # 핵심 아이디어:
 # 1. 피보나치 수열을 행렬의 거듭제곱으로 표현
 # 2. 분할정복을 이용하여 행렬의 지수를 절반으로 줄임
@@ -11,7 +10,11 @@ import numpy as np
 
 # 행렬 곱셈
 def matrix_Multiply(A, B):
-    res = np.matmul(np.array(A), np.array(B))
+    
+    #  np.matmul(): 두 행렬의 행렬 곱셈을 수행, np.array(): Python 리스트를 NumPy 배열로 변환
+    res = np.matmul(np.array(A), np.array(B)) 
+    
+    # tolist(): NumPy 배열을 Python 리스트로 변환
     return res.tolist()
 
 
