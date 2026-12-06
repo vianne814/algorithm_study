@@ -1,4 +1,3 @@
-
 # 핵심 아이디어:
 # 1. 임의의 시작 정점을 MST의 루트로 설정
 # 2. d[v]에 MST와 연결할 수 있는 최소 비용을 저장
@@ -7,7 +6,6 @@
 # 5. 새로 추가한 정점의 인접 정점에 대해 d와 tree를 갱신
 
 # 시간복잡도: O(V^2)
-
 
 def Prim(G, r):
     V = set(G.keys())
@@ -59,7 +57,7 @@ MST, d, tree = Prim(G, 'B')
 
 print("시작 정점: B")
 
-# MST를 구성하는 간선과 비용 출력
+# 간선과 비용 출력
 for v in sorted(MST):
     if tree[v] is not None:
         print(tree[v], "-", v, ":", d[v])
