@@ -1,4 +1,3 @@
-
 # 핵심 아이디어:
 # 1. 기본 재귀: 이전 두 피보나치 수를 재귀적으로 계산
 # 2. Tabulation: 작은 문제부터 계산하여 테이블에 저장
@@ -14,7 +13,7 @@
 import numpy as np
 
 
-# 1. 기본 재귀 방식
+# 기본 재귀 방식
 def Fibonacci_recursive(n):
     if n == 0:
         return 0
@@ -24,7 +23,7 @@ def Fibonacci_recursive(n):
     return Fibonacci_recursive(n-1) + Fibonacci_recursive(n-2)
 
 
-# 2. Tabulation 방식 (Bottom-up)
+# Tabulation 방식 (Bottom-up)
 def Fibonacci_tabulation(n):
     if n <= 1:
         return n
@@ -39,7 +38,7 @@ def Fibonacci_tabulation(n):
     return FT[n]
 
 
-# 3. Memoization 방식 (Top-down)
+# Memoization 방식 (Top-down)
 def Fibonacci_memoization(n, memo):
     if n <= 1:
         return n
@@ -54,7 +53,7 @@ def Fibonacci_memoization(n, memo):
     return memo[n]
 
 
-# 4. 행렬 거듭제곱 방식
+# 행렬 거듭제곱 방식
 def matrix_Multiply(A, B):
     res = np.matmul(np.array(A), np.array(B))
     return res.tolist()
@@ -87,7 +86,7 @@ def Fibonacci_matrix(n):
     return Y[0][0]
 
 
-# 1. Fibonacci(5)
+# Fibonacci(5)
 memo = [0, 1] + [-1] * 100
 
 print("ex1)")
@@ -97,7 +96,7 @@ print("Memoization:", Fibonacci_memoization(5, memo))
 print("행렬 거듭제곱:", Fibonacci_matrix(5))
 
 
-# 2. Fibonacci(10)
+# Fibonacci(10)
 memo = [0, 1] + [-1] * 100
 
 print("ex2)")
@@ -107,7 +106,7 @@ print("Memoization:", Fibonacci_memoization(10, memo))
 print("행렬 거듭제곱:", Fibonacci_matrix(10))
 
 
-# 3. Fibonacci(20)
+# Fibonacci(20)
 memo = [0, 1] + [-1] * 100
 
 print("ex3)")
