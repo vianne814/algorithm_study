@@ -1,4 +1,3 @@
-
 # 핵심 아이디어:
 # 1. 모든 간선을 가중치 기준으로 오름차순 정렬
 # 2. 가중치가 가장 작은 간선부터 선택
@@ -7,11 +6,9 @@
 # 5. Path Compression을 이용하여 집합 탐색 성능 개선
 
 # 시간복잡도:
-# 기본 Union-Find: O(E log E + EV)
-# Path Compression: O(E log E + (V+E) log V)
+# O(E log E)
 
-
-# 1. 기본 Disjoint Set
+# 기본 Disjoint Set
 class DisjointSet:
     def __init__(self, size):
         self.parent = [i for i in range(size)]
@@ -31,7 +28,7 @@ class DisjointSet:
             self.parent[rootY] = rootX
 
 
-# 2. Path Compression을 적용한 Disjoint Set
+# Path Compression을 적용한 Disjoint Set
 class DisjointSetCompression(DisjointSet):
 
     # 집합 탐색과 동시에 부모를 루트로 변경
@@ -42,7 +39,7 @@ class DisjointSetCompression(DisjointSet):
         return self.parent[x]
 
 
-# 3. Kruskal 알고리즘
+# Kruskal 알고리즘
 def Kruskal(V, E, ds):
     MST = []
 
@@ -84,7 +81,7 @@ E = [
 ]
 
 
-# 1. Path Compression 미적용
+# Path Compression 미적용
 ds = DisjointSet(V)
 MST = Kruskal(V, E, ds)
 
@@ -94,7 +91,7 @@ print("총비용:", sum(w for u, v, w in MST))
 print("Parent:", ds.parent)
 
 
-# 2. Path Compression 적용
+# Path Compression 적용
 ds = DisjointSetCompression(V)
 MST = Kruskal(V, E, ds)
 
