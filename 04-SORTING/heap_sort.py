@@ -1,19 +1,16 @@
-
 # 핵심 아이디어:
 # 1. 주어진 배열을 최대 힙(Max Heap)으로 구성
 # 2. 루트 노드의 최대 원소를 삭제하고 반환
 # 3. 반환된 최대 원소를 배열의 마지막 위치에 저장
 # 4. 힙의 크기를 1씩 감소시키면서 반복
 # 5. 모든 원소를 오름차순으로 정렬
-#
+
 # 시간복잡도:
 # 최선: O(n log n)
 # 평균: O(n log n)
 # 최악: O(n log n)
 
 
-
-# 스며내리기
 def percolateDown(A, k, n):
 
     # 왼쪽 자식 노드의 인덱스
@@ -25,21 +22,15 @@ def percolateDown(A, k, n):
     # 왼쪽 자식 노드가 존재하는 경우
     if child <= n-1:
 
-        # 오른쪽 자식이 존재하고 왼쪽 자식보다 큰 경우
+        # 오른쪽 자식이 존재하고 왼쪽 자식보다 큰 경우 두 자식 중 더 큰 원소의 인덱스 저장
         if right <= n-1 and A[child] < A[right]:
-
-            # 두 자식 중 더 큰 원소의 인덱스 저장
             child = right
 
-        # 부모 노드보다 자식 노드가 큰 경우
+        # 부모 노드보다 자식 노드가 큰 경우 부모 노드와 자식 노드의 위치 교환
         if A[k] < A[child]:
-
-            # 부모 노드와 자식 노드의 위치 교환
             tmp = A[k]
             A[k] = A[child]
             A[child] = tmp
-
-            # 이동한 위치에서 재귀적으로 스며내리기
             percolateDown(A, child, n)
 
 
@@ -51,8 +42,6 @@ def buildHeap(A):
 
     # 마지막 부모 노드부터 루트 노드까지 반복
     for i in range((n-2)//2, -1, -1):
-
-        # 각 노드에서 스며내리기 수행
         percolateDown(A, i, n)
 
 
@@ -68,10 +57,8 @@ def deleteMax(A, n):
     # 힙의 크기를 1 감소
     n -= 1
 
-    # 루트 노드에서 스며내리기 수행
     percolateDown(A, 0, n)
-
-    # 삭제한 최대 원소 반환
+    
     return max
 
 
