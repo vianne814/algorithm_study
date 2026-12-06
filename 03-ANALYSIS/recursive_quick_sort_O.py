@@ -1,4 +1,3 @@
-
 # 핵심 아이디어:
 # 1. 배열의 가운데 위치에 있는 원소를 pivot으로 선택
 # 2. pivot보다 작은 원소들을 left에 저장
@@ -20,16 +19,15 @@ def quick_sort(arr):
     if len(arr) <= 1:
         return arr
 
-    # 배열의 가운데 위치에 있는 원소를 pivot으로 선택
     pivot = arr[len(arr) // 2]
 
-    # pivot보다 작은 원소들
+    # pivot보다 작은 경우
     left = [x for x in arr if x < pivot]
 
-    # pivot과 같은 원소들
+    # pivot과 같은 경우
     middle = [x for x in arr if x == pivot]
 
-    # pivot보다 큰 원소들
+    # pivot보다 큰 경우
     right = [x for x in arr if x > pivot]
 
     # left와 right를 재귀적으로 정렬한 후 결합
