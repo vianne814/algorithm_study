@@ -1,4 +1,3 @@
-
 # 핵심 아이디어:
 # 1. 기준 원소(Pivot)를 선택
 # 2. 기준 원소보다 작은 원소는 왼쪽으로 이동
@@ -20,10 +19,10 @@ def quickSort(A, p, r):
         # 배열을 분할하고 기준 원소의 위치 반환
         q = partition(A, p, r)
 
-        # 왼쪽 부분 배열 재귀 정렬
+        # 왼쪽 부분 배열 정렬
         quickSort(A, p, q-1)
 
-        # 오른쪽 부분 배열 재귀 정렬
+        # 오른쪽 부분 배열 정렬
         quickSort(A, q+1, r)
 
 
@@ -55,7 +54,7 @@ def partition(A, p, r):
     A[i+1] = A[r]
     A[r] = tmp
 
-    # 기준 원소의 최종 위치 반환
+    # 기준 원소의 최종 위치 
     return i+1
 
 
@@ -84,10 +83,10 @@ def quickSort2(A, p, r):
         # 배열을 분할하고 기준 원소의 위치 반환
         q = partition(A, p, r)
 
-        # 왼쪽 부분 배열 재귀 정렬
+        # 왼쪽 부분 배열 정렬
         quickSort2(A, p, q-1)
 
-        # 오른쪽 부분 배열 재귀 정렬
+        # 오른쪽 부분 배열 정렬
         quickSort2(A, q+1, r)
 
 
