@@ -1,4 +1,3 @@
-
 # 핵심 아이디어:
 # 1. 시작 정점에서 각 정점까지의 최단 거리를 계산
 # 2. d[v]에 시작 정점부터 정점 v까지의 최소 비용을 저장
@@ -7,7 +6,6 @@
 # 5. 인접 정점의 누적 비용을 비교하여 d와 prev를 갱신
 
 # 시간복잡도: O(V^2)
-
 
 def Dijkstra(G, r):
     V = set(G.keys())
@@ -63,11 +61,6 @@ G = {
 S, d, prev = Dijkstra(G, 'B')
 
 print("시작 정점: B")
-
-# 각 정점까지의 최단 거리와 이전 정점 출력
-for v in sorted(S):
-    print(v, "최단 거리:", d[v], "이전 정점:", prev[v])
-
 
 # 실제 최단 경로 출력
 for v in sorted(S):
